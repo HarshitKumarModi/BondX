@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>BondX | Fixed Income Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #111c2e;
+            --panel-light: #16243a;
+            --border: #263750;
+            --text: #edf3fc;
+            --muted: #91a3bb;
+            --accent: #55d6be;
+            --accent-dark: #123f40;
+            --blue: #77aaff;
+            --danger: #ff8585;
+            --radius: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(50, 105, 150, .18), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(49, 155, 139, .10), transparent 32%),
+                var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        button, input, select { font: inherit; }
+
+        .shell {
+            max-width: 1440px;
+            margin: auto;
+            padding: 28px 36px 48px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(145, 163, 187, .16);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            color: #071c21;
+            background: linear-gradient(135deg, #75e4ce, #52b9c7);
+            font-family: "Manrope", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            box-shadow: 0 8px 28px rgba(85, 214, 190, .18);
+        }
+
+        .brand-name {
+            font: 800 22px "Manrope", sans-serif;
+            letter-spacing: -.8px;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 13px;
+            border: 1px solid rgba(85, 214, 190, .25);
+            border-radius: 30px;
+            color: #a8eadc;
+            background: rgba(85, 214, 190, .07);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(85, 214, 190, .8);
+        }
+
+        .hero {
+            padding: 42px 0 30px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 11px 0 10px;
+            font: 800 clamp(29px, 4vw, 43px) "Manrope", sans-serif;
+            letter-spacing: -1.8px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(330px, .88fr) minmax(0, 1.5fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: linear-gradient(145deg, rgba(22, 36, 58, .96), rgba(15, 26, 43, .98));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .16);
+        }
+
+        .panel-heading {
+            padding: 22px 23px 17px;
+            border-bottom: 1px solid rgba(145, 163, 187, .13);
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font: 700 16px "Manrope", sans-serif;
+        }
+
+        .panel-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .form-body { padding: 21px 23px 24px; }
+
+        .section-label {
+            margin: 2px 0 14px;
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 12px;
+        }
+
+        .field { min-width: 0; }
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #b5c4d8;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            height: 42px;
+            padding: 0 11px;
+            color: var(--text);
+            background: #0c1728;
+            border: 1px solid #2a3d58;
+            border-radius: 9px;
+            outline: none;
+            font-size: 12px;
+            transition: border-color .2s, box-shadow .2s;
+            color-scheme: dark;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(85, 214, 190, .10);
+        }
+
+        .section-divider {
+            height: 1px;
+            margin: 21px 0;
+            background: rgba(145, 163, 187, .13);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            min-height: 47px;
+            margin-top: 22px;
+            border: 0;
+            border-radius: 10px;
+            color: #06201e;
+            background: linear-gradient(110deg, #75e4ce, #55c8c5);
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform .2s, filter .2s;
+        }
+
+        .calculate-btn:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+
+        .calculate-btn:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .form-note {
+            margin: 12px 0 0;
+            color: #71849e;
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .results-panel { min-height: 600px; }
+
+        .results-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 22px 23px 18px;
+            border-bottom: 1px solid rgba(145, 163, 187, .13);
+        }
+
+        .results-top h2 {
+            margin: 0;
+            font: 700 16px "Manrope", sans-serif;
+        }
+
+        .results-top p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .result-tag {
+            padding: 7px 10px;
+            color: #a8eadc;
+            background: rgba(85, 214, 190, .08);
+            border: 1px solid rgba(85, 214, 190, .2);
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .results-content { padding: 22px; }
+
+        .price-card {
+            padding: 23px;
+            border: 1px solid rgba(85, 214, 190, .24);
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(85, 214, 190, .13), transparent 42%),
+                linear-gradient(120deg, #142c3a, #13263a);
+        }
+
+        .price-label {
+            color: #a4b8c9;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .price-value {
+            margin: 9px 0 7px;
+            font: 800 clamp(30px, 4vw, 42px) "Manrope", sans-serif;
+            letter-spacing: -1.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .price-caption {
+            color: #91b8b5;
+            font-size: 11px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .metric {
+            min-height: 105px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(9, 20, 35, .55);
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            margin-top: 11px;
+            font: 700 21px "Manrope", sans-serif;
+            letter-spacing: -.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .metric-hint {
+            margin-top: 4px;
+            color: #71849e;
+            font-size: 10px;
+        }
+
+        .breakdown {
+            margin-top: 19px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(9, 20, 35, .42);
+        }
+
+        .breakdown h3 {
+            margin: 0 0 14px;
+            font: 700 12px "Manrope", sans-serif;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(145, 163, 187, .10);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .breakdown-row:last-child { border-bottom: 0; }
+        .breakdown-row strong { color: var(--text); font-weight: 600; }
+
+        .message {
+            display: none;
+            margin: 17px 22px 0;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            color: #ffc0c0;
+            background: rgba(255, 110, 110, .09);
+            border: 1px solid rgba(255, 110, 110, .25);
+        }
+
+        .empty-state {
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(85, 214, 190, .22);
+            border-radius: 20px;
+            color: var(--accent);
+            background: rgba(85, 214, 190, .07);
+            font-size: 29px;
+        }
+
+        .empty-state h3 {
+            margin: 20px 0 8px;
+            font: 700 16px "Manrope", sans-serif;
+        }
+
+        .empty-state p {
+            max-width: 300px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .results-hidden { display: none; }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(145, 163, 187, .13);
+            color: #71849e;
+            font-size: 10px;
+        }
+
+        @media (max-width: 950px) {
+            .workspace { grid-template-columns: 1fr; }
+            .results-panel { min-height: auto; }
+            .empty-state { min-height: 300px; }
+        }
+
+        @media (max-width: 600px) {
+            .shell { padding: 18px 14px 30px; }
+            header { padding-bottom: 18px; }
+            .system-status { font-size: 0; padding: 10px; }
+            .hero { padding: 30px 0 22px; }
+            .form-body, .results-content { padding: 17px; }
+            .panel-heading, .results-top { padding: 18px 17px; }
+            .metric { padding: 14px; }
+            .metric-value { font-size: 18px; }
+            footer { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="shell">
+
+    <header>
+        <div class="brand">
+            <div class="brand-mark">B</div>
+            <div>
+                <div class="brand-name">BondX</div>
+                <div class="brand-subtitle">Fixed Income Intelligence</div>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Pricing Engine Online
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">Institutional-grade bond analytics</div>
+        <h1>Precision in every<br>bond valuation.</h1>
+        <p>
+            Analyze fixed-income securities with high-precision pricing,
+            yield calculations, duration, and convexity analytics.
+            Enter bond and market parameters to generate a valuation.
+        </p>
+    </section>
+
+    <main class="workspace">
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Bond Configuration</h2>
+                <p>Enter the security and market parameters</p>
+            </div>
+
+            <form id="pricingForm" class="form-body">
+
+                <div class="section-label">01 / Security details</div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="bondId">Bond ID</label>
+                        <input id="bondId" value="BOND-001" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="INR">INR — Indian Rupee</option>
+                            <option value="USD">USD — US Dollar</option>
+                            <option value="EUR">EUR — Euro</option>
+                            <option value="GBP">GBP — Pound Sterling</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="issuer">Issuer</label>
+                        <input id="issuer" value="Government of India" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="faceValue">Face Value</label>
+                        <input id="faceValue" type="number" min="0.01" step="0.01" value="1000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="couponRate">Coupon Rate (%)</label>
+                        <input id="couponRate" type="number" min="0" step="0.01" value="8" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="issueDate">Issue Date</label>
+                        <input id="issueDate" type="date" value="2024-01-01" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="maturityDate">Maturity Date</label>
+                        <input id="maturityDate" type="date" value="2029-01-01" required>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="section-label">02 / Coupon conventions</div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="couponFrequency">Coupon Frequency</label>
+                        <select id="couponFrequency">
+                            <option value="ANNUAL">Annual</option>
+                            <option value="SEMI_ANNUAL" selected>Semi-annual</option>
+                            <option value="QUARTERLY">Quarterly</option>
+                            <option value="MONTHLY">Monthly</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="dayCountConvention">Day Count</label>
+                        <select id="dayCountConvention">
+                            <option value="ACT_365" selected>Actual / 365</option>
+                            <option value="ACT_360">Actual / 360</option>
+                            <option value="THIRTY_360">30 / 360</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="section-label">03 / Market assumptions</div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="settlementDate">Settlement Date</label>
+                        <input id="settlementDate" type="date" value="2026-01-01" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="annualYield">Annual Yield (%)</label>
+                        <input id="annualYield" type="number" step="0.01" value="7" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="compoundingPeriodsPerYear">Compounding Periods Per Year</label>
+                        <select id="compoundingPeriodsPerYear">
+                            <option value="1">1 — Annual</option>
+                            <option value="2" selected>2 — Semi-annual</option>
+                            <option value="4">4 — Quarterly</option>
+                            <option value="12">12 — Monthly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" id="calculateBtn" type="submit">
+                    Calculate Bond Valuation &nbsp; →
+                </button>
+
+                <p class="form-note">
+                    Calculations are performed by the BondX Spring Boot pricing engine.
+                </p>
+            </form>
+        </section>
+
+        <section class="panel results-panel">
+            <div class="results-top">
+                <div>
+                    <h2>Valuation Dashboard</h2>
+                    <p>Pricing output and risk analytics</p>
+                </div>
+                <span class="result-tag">LIVE CALCULATION</span>
+            </div>
+
+            <div id="errorMessage" class="message"></div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">⌁</div>
+                <h3>Ready to analyze</h3>
+                <p>
+                    Configure your bond parameters and run a valuation.
+                    Your pricing and risk metrics will appear here.
+                </p>
+            </div>
+
+            <div id="resultsContent" class="results-content results-hidden">
+
+                <div class="price-card">
+                    <div class="price-label">Dirty Price</div>
+                    <div class="price-value" id="dirtyPrice">—</div>
+                    <div class="price-caption" id="bondSummary">Bond valuation result</div>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">Clean Price</div>
+                        <div class="metric-value" id="cleanPrice">—</div>
+                        <div class="metric-hint">Excluding accrued interest</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Yield to Maturity</div>
+                        <div class="metric-value" id="ytm">—</div>
+                        <div class="metric-hint">Implied annual yield</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Macaulay Duration</div>
+                        <div class="metric-value" id="macaulayDuration">—</div>
+                        <div class="metric-hint">Years</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Modified Duration</div>
+                        <div class="metric-value" id="modifiedDuration">—</div>
+                        <div class="metric-hint">Years</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Convexity</div>
+                        <div class="metric-value" id="convexity">—</div>
+                        <div class="metric-hint">Price sensitivity measure</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Accrued Interest</div>
+                        <div class="metric-value" id="accruedInterest">—</div>
+                        <div class="metric-hint">Interest earned since last coupon</div>
+                    </div>
+                </div>
+
+                <div class="breakdown">
+                    <h3>Calculation Summary</h3>
+                    <div class="breakdown-row">
+                        <span>Bond Identifier</span>
+                        <strong id="summaryBondId">—</strong>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Currency</span>
+                        <strong id="summaryCurrency">—</strong>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Dirty Price</span>
+                        <strong id="summaryDirty">—</strong>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Accrued Interest</span>
+                        <strong id="summaryAccrued">—</strong>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Clean Price</span>
+                        <strong id="summaryClean">—</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 BondX · Fixed Income Pricing Engine</span>
+        <span>Powered by Java 21 · Spring Boot · REST API</span>
+    </footer>
+</div>
+
+<script>
+    const form = document.getElementById("pricingForm");
+    const calculateBtn = document.getElementById("calculateBtn");
+    const errorMessage = document.getElementById("errorMessage");
+    const emptyState = document.getElementById("emptyState");
+    const resultsContent = document.getElementById("resultsContent");
+
+    function valueOf(id) {
+        return document.getElementById(id).value;
+    }
+
+    function formatNumber(value, digits = 4) {
+        const number = Number(value);
+        if (!Number.isFinite(number)) return "—";
+
+        return number.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: digits
+        });
+    }
+
+    function formatCurrency(value, currency) {
+        const number = Number(value);
+        if (!Number.isFinite(number)) return "—";
+
+        try {
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: currency,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 4
+            }).format(number);
+        } catch {
+            return currency + " " + formatNumber(number);
+        }
+    }
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.className = "message error";
+    }
+
+    function clearError() {
+        errorMessage.textContent = "";
+        errorMessage.className = "message";
+    }
+
+    function displayResults(data) {
+        const currency = data.currency || "INR";
+
+        document.getElementById("dirtyPrice").textContent =
+            formatCurrency(data.dirtyPrice, currency);
+
+        document.getElementById("cleanPrice").textContent =
+            formatCurrency(data.cleanPrice, currency);
+
+        document.getElementById("ytm").textContent =
+            formatNumber(Number(data.yieldToMaturity) * 100, 4) + "%";
+
+        document.getElementById("macaulayDuration").textContent =
+            formatNumber(data.macaulayDuration, 4);
+
+        document.getElementById("modifiedDuration").textContent =
+            formatNumber(data.modifiedDuration, 4);
+
+        document.getElementById("convexity").textContent =
+            formatNumber(data.convexity, 4);
+
+        document.getElementById("accruedInterest").textContent =
+            formatCurrency(data.accruedInterest, currency);
+
+        document.getElementById("bondSummary").textContent =
+            "Bond " + data.bondId + " · " + currency;
+
+        document.getElementById("summaryBondId").textContent = data.bondId;
+        document.getElementById("summaryCurrency").textContent = currency;
+        document.getElementById("summaryDirty").textContent =
+            formatCurrency(data.dirtyPrice, currency);
+        document.getElementById("summaryAccrued").textContent =
+            formatCurrency(data.accruedInterest, currency);
+        document.getElementById("summaryClean").textContent =
+            formatCurrency(data.cleanPrice, currency);
+
+        emptyState.classList.add("results-hidden");
+        resultsContent.classList.remove("results-hidden");
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        clearError();
+
+        const requestBody = {
+            bondId: valueOf("bondId").trim(),
+            issuer: valueOf("issuer").trim(),
+            currency: valueOf("currency"),
+            faceValue: Number(valueOf("faceValue")),
+            couponRate: Number(valueOf("couponRate")) / 100,
+            issueDate: valueOf("issueDate"),
+            maturityDate: valueOf("maturityDate"),
+            couponFrequency: valueOf("couponFrequency"),
+            dayCountConvention: valueOf("dayCountConvention"),
+            settlementDate: valueOf("settlementDate"),
+            annualYield: Number(valueOf("annualYield")) / 100,
+            compoundingPeriodsPerYear: Number(valueOf("compoundingPeriodsPerYear"))
+        };
+
+        if (new Date(requestBody.issueDate) >= new Date(requestBody.maturityDate)) {
+            showError("Maturity date must be after the issue date.");
+            return;
+        }
+
+        if (new Date(requestBody.settlementDate) < new Date(requestBody.issueDate) ||
+            new Date(requestBody.settlementDate) >= new Date(requestBody.maturityDate)) {
+            showError("Settlement date must be on or after issue date and before maturity.");
+            return;
+        }
+
+        if (requestBody.faceValue <= 0 || requestBody.couponRate < 0) {
+            showError("Face value must be positive and coupon rate cannot be negative.");
+            return;
+        }
+
+        calculateBtn.disabled = true;
+        calculateBtn.textContent = "Calculating valuation...";
+
+        try {
+            const response = await fetch("/api/v1/pricing/calculate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestBody)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "The pricing request could not be completed.");
+            }
+
+            displayResults(data);
+
+        } catch (error) {
+            showError(error.message || "Unable to connect to the BondX pricing service.");
+        } finally {
+            calculateBtn.disabled = false;
+            calculateBtn.textContent = "Calculate Bond Valuation  →";
+        }
+    });
+</script>
+</body>
+</html>
