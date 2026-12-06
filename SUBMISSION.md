@@ -4,7 +4,7 @@
 **Participant:** Harshit Kumar Modi  
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE10764  
 **GitHub Repository:** https://github.com/HarshitKumarModi/BondX  
-**Target Commit Hash:** To be frozen at final submission
+**Target Commit Hash:** d92ee3043510e259ac0a116585bf673588626b3f
 
 ## 1. Problem Definition
 
@@ -62,3 +62,4 @@ Floating-point arithmetic is used in discounting and numerical analytics; arbitr
 ## 8. AI Assistance Audit Log
 
 ChatGPT (GPT-6) was used for development guidance, code review suggestions, test-case ideas, debugging assistance, and documentation drafting. One suggested test initially compared a floating-point demand-elasticity result using exact equality. A small floating-point representation difference exposed the weakness; the assertion was corrected to use a numerical tolerance, and the test suite subsequently passed. Suggestions were reviewed and verified through compilation, execution, and automated tests.
+
