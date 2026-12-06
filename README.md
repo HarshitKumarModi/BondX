@@ -176,6 +176,13 @@ http://localhost:8080/api/v1/pricing/calculate
 
 To stop the application, press `Ctrl + C` in the terminal running the container.
 
+### One-command build and run
+
+On Windows PowerShell:
+
+```powershell
+docker build -t bondx:1.0 .; if ($LASTEXITCODE -eq 0) { docker run --rm -p 8080:8080 bondx:1.0 }
+
 ## 7. REST API
 
 **Endpoint**
